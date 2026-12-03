@@ -1,4 +1,4 @@
-"""Descriptive pilot statistics and plots. No IID token bootstrap or SOTA claims."""
+"""Descriptive pilot statistics and plots (no token-level bootstrap)."""
 import argparse
 import collections
 import json
@@ -51,7 +51,7 @@ def request_stats(row):
 
 def summarize(meta, rows, metrics):
     config = meta["config"]
-    duration = validate(config)
+    validate(config)
     if len(rows) != len({r["request_id"] for r in rows}):
         raise ValueError("Duplicate request records")
     output = {"labels": meta["labels"], "complete": meta.get("complete", False),

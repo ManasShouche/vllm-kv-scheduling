@@ -8,7 +8,7 @@ from pathlib import Path
 from lab.analyze import summarize
 from lab.audit import audit, verify_records
 from lab.compare import load_matrix
-from lab.workload import digest, schedule_records_digest
+from lab.workload import digest
 from test_lab import config, write_artifacts
 
 

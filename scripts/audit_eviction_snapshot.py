@@ -1,7 +1,6 @@
 from pathlib import Path
 import json
 from lab.compare import load_matrix
-from lab.audit import load_artifacts,verify_records
 from lab.trace_audit import inspect_trace
 from lab.activation import assess
 p=Path('evidence/eviction-20261009a');base=p/'extracted/kv-pressure-run/kv-pressure-lab';root=base/'results/eviction-20261009a-eviction';work=base/'workloads/eviction-20261009a'

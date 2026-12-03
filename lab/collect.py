@@ -1,7 +1,6 @@
 """Open-loop streaming client. SSE gaps remain event gaps, not GPU token ITL."""
 import argparse
 import asyncio
-import hashlib
 import json
 import os
 import time

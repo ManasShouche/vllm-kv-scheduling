@@ -1,6 +1,5 @@
 """Verify matched arms and report per-seed pilot tradeoffs, without invented CIs."""
 import argparse
-import collections
 import json
 from pathlib import Path
 
@@ -61,7 +60,7 @@ def main():
     title = "Exploratory pilot comparison" + (" — INCOMPLETE MATRIX" if missing else "")
     if runs[0][1]["provenance"].get("execution_kind") == "cpu_fixture":
         title = "CPU FIXTURE — no inference or scheduler evaluation" + (" — INCOMPLETE MATRIX" if missing else "")
-    lines = ["# " + title, "", "These are per-seed descriptive results, not confidence intervals or SOTA claims.", "",
+    lines = ["# " + title, "", "Per-seed descriptive results; no confidence intervals.", "",
              "Streaming-event gaps are not token-level ITL. Failures remain in SLO denominators.", "",
              "| Policy | KV capacity | Seed | Phase | Completed / arrivals | SLO attainment | TTFT p99 (s) | Request max-event-gap p99 (s) | Flags |",
              "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"]

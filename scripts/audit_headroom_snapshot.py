@@ -2,7 +2,6 @@ from pathlib import Path
 import json
 from lab.compare import load_matrix
 from lab.trace_audit import inspect_trace
-from lab.activation import assess
 p=Path('evidence/headroom-20261009a');base=p/'extracted/kv-pressure-run/kv-pressure-lab';root=base/'results/headroom-20261009a-headroom';work=base/'workloads/headroom-20261009a'
 runs,missing=load_matrix(root,workload=work);assert not missing
 out={}
