@@ -62,7 +62,7 @@ finish() {
   run_status=$?
   trap - EXIT
   archive_paths=(
-    README.md VALIDATION.md MANIFEST.sha256 configs lab scripts vendor \
+    README.md docs MANIFEST.sha256 configs lab scripts vendor \
     deployment/Dockerfile deployment/image-lock.json deployment/ec2-host.json \
     "$WORKLOAD"
   )

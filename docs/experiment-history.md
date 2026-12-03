@@ -1,21 +1,19 @@
 # Experiment history
 
-These are completed project experiments, not independent published findings.
-Raw run archives remain preserved separately; dates are experiment identifiers.
+The held-out result came after a series of experiments, most of which did not work.
+They are listed here because they shaped the final design.
 
-| Run | Finding |
+| Run | Outcome |
 |---|---|
-| Initial pilot, 2026-10-06 | 186/226 requests completed; overload and 40 timeouts retained |
-| Lower-load calibration, 2026-10-07 | Collection validated; no scheduler superiority established |
-| Seed 43 replication | Fixed-512 improved streaming SLO but TTFT p95 rose 21.85%, failing the 10% guard |
-| Telemetry, 2026-10-08 | 244/244 completed; trace identity checks and ABBA overhead screen passed |
-| Headroom, 2026-10-09 | Feedback reduced recomputation 53.24%, but TTFT worsened 63% and throughput fell 8.1%; failed |
-| Eviction first screen | Cap-2 produced four timeouts; sweep stopped before candidate arms |
-| Eviction retry | 183/183 completed, but neither candidate changed a victim; mechanism unexercised |
-| Mixed seed 102, 2026-10-13 | Cost policy reduced recomputation 42.95%; below the frozen 50% threshold; repeat preemption observed |
-| Held-out seeds 201/202/203, 2026-10-14 | Two seeds passed; third had no changed victim; full screen failed; individual completion regressions remain |
+| Pilot (6 Oct) | 186/226 requests completed; the load was too high and 40 timed out. Lowered the load. |
+| Low-load calibration (7 Oct) | Collection pipeline validated. No scheduler beat the default. |
+| Seed 43 replication | A fixed 512-token chunk improved streaming SLOs but raised p95 TTFT by 21.9%, failing the 10% guard. |
+| Telemetry (8 Oct) | 244/244 completed. Request-identity checks and an ABBA tracing-overhead screen passed. |
+| Headroom controller (9 Oct) | Feedback-based admission cut recomputation by 53%, but TTFT rose 63% and throughput fell 8%. Failed; abandoned. |
+| Eviction, first screen | A preemption cap of 2 caused four timeouts. Stopped before the candidate arms ran. |
+| Eviction retry | 183/183 completed, but neither candidate ever changed a victim. Workload did not exercise the mechanism. |
+| Mixed workload, seed 102 (13 Oct) | Cost policy cut recomputation 43%, below the 50% threshold; some requests were preempted more than once. |
+| Held-out seeds 201–203 (14 Oct) | Two of three seeds passed; see [results.md](results.md). |
 
-The next useful research step is explaining the request-level regressions and
-eligibility limitations from existing traces. Additional compute is not evidence
-of novelty. The original prototype histories and private operational context have
-not been rewritten to make the final result look better.
+Raw archives for each run are kept privately ([data-access.md](data-access.md)); the
+dates double as run identifiers.

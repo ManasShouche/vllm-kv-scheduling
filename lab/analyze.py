@@ -1,4 +1,4 @@
-"""Descriptive pilot statistics and plots. No IID token bootstrap or SOTA claims."""
+"""Descriptive pilot statistics and plots (no token-level bootstrap)."""
 import argparse
 import collections
 import json
