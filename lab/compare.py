@@ -1,6 +1,5 @@
 """Verify matched arms and report per-seed pilot tradeoffs, without invented CIs."""
 import argparse
-import collections
 import json
 from pathlib import Path
 

@@ -1,6 +1,5 @@
 """Launch one private EC2 container arm with an immutable image and fixed model."""
 import argparse
-import hashlib
 import json
 import os
 import subprocess

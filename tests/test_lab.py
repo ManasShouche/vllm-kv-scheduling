@@ -10,7 +10,7 @@ from aiohttp import web
 
 from lab.analyze import extract_metrics, summarize
 from lab.compare import load_matrix
-from lab.collect import run, sse_data
+from lab.collect import run
 from lab.workload import arrivals, schedule_records_digest, validate
 
 
